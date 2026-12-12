@@ -34,7 +34,8 @@ cluster_vars:
 
       agent:
         auto_volumes:
-          - { device_name: "/dev/sdf", mountpoint: "{{host_docker.data_root_dir}}", fstype: "ext4", volume_type: "gp3", volume_size: 32, encrypted: true, delete_on_termination: true }
+          - { device_name: "/dev/sda1", mountpoint: "/", fstype: "ext4", volume_type: "gp3", volume_size: 48, encrypted: true, delete_on_termination: true }
+#          - { device_name: "/dev/sdf", mountpoint: "{{host_docker.data_root_dir}}", fstype: "ext4", volume_type: "gp3", volume_size: 32, encrypted: true, delete_on_termination: true }        # Disable this (and just use bigger root volume), because the data is ephemeral - we don't need to keep it between redeploys
         flavor: t4g.medium
         version: "{{jenkins_controller.docker_image.war_version | regex_replace('[\\.-]', '_') | default('')}}"
         region_vars:

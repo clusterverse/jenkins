@@ -141,6 +141,9 @@
         _latest_jenkins_version: "{{r__xml.matches | json_query(\"[].version\") | semver_sort | last }}"
         _latest_jenkins_version_lts: "{{r__xml.matches | json_query(\"[].version\") | map('regex_search', '^[0-9]+\\.[0-9]+\\.[0-9]+$') | list | json_query(\"[]\") | semver_sort | last }}"
 
+    - ansible.builtin.debug:
+        msg: "{{jenkins_war_version}}"
+
     - name: jenkins Docker | Build the jenkins Docker image
       become: true
       community.docker.docker_image_build:
@@ -149,7 +152,7 @@
         args:
           uid: "{{ jenkins_uid }}"
           gid: "{{ jenkins_gid }}"
-          JAVA_VERSION: "25.0.2_10"
+          JAVA_RELEASE: "25"
           TARGETARCH: "{{ 'amd64' if ansible_facts['architecture'] == 'x86_64' else 'arm64' if ansible_facts['architecture'] == 'aarch64' else ansible_facts['architecture'] }}"
           JENKINS_HOME: "{{jenkins_home_dir}}"
           JENKINS_VERSION: "{{jenkins_war_version}}"
